@@ -1,0 +1,773 @@
+/* ==========================================================================
+   岸芷汀兰 · 郁郁青青
+   一处以文字种下的小小汀洲
+   ========================================================================== */
+
+:root {
+  --paper: #f6f2ea;
+  --paper-deep: #efe9dc;
+  --card: #fffdf8;
+  --ink: #37322a;
+  --ink-soft: #5b544a;
+  --muted: #8c8274;
+  --line: #e2d9c6;
+  --line-strong: #d3c8af;
+  --seal: #a2392b;        /* 朱砂红 · 印章 */
+  --green: #4d6b53;       /* 青 · 郁郁青青 */
+  --green-deep: #39533f;
+  --gold: #b08a4f;
+
+  --serif: "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong",
+           "SimSun", "宋体", serif;
+  --kai: "Kaiti SC", "STKaiti", "KaiTi", "楷体",
+         "Noto Serif SC", "Songti SC", serif;
+
+  --maxw: 800px;
+  --gutter: clamp(1.25rem, 4vw, 2.5rem);
+  --radius: 14px;
+  --shadow-sm: 0 1px 2px rgba(55, 50, 42, 0.05), 0 2px 10px rgba(55, 50, 42, 0.05);
+  --shadow-md: 0 6px 18px rgba(55, 50, 42, 0.08), 0 16px 40px rgba(55, 50, 42, 0.06);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: var(--serif);
+  color: var(--ink);
+  background-color: var(--paper);
+  background-image:
+    radial-gradient(1100px 520px at 50% -10%, rgba(77, 107, 83, 0.06), transparent 62%),
+    radial-gradient(820px 460px at 102% 108%, rgba(162, 57, 43, 0.045), transparent 55%);
+  background-attachment: fixed;
+  line-height: 1.9;
+  font-size: 16.5px;
+  letter-spacing: 0.015em;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: rgba(77, 107, 83, 0.18);
+  color: var(--ink);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding-left: var(--gutter);
+  padding-right: var(--gutter);
+}
+
+/* --------------------------------------------------------------------------
+   顶部导航
+   -------------------------------------------------------------------------- */
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(246, 242, 234, 0.82);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line);
+  transition: box-shadow 0.3s ease;
+}
+
+.site-header.scrolled {
+  box-shadow: 0 6px 20px rgba(55, 50, 42, 0.05);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 64px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-family: var(--kai);
+  font-size: 1.35rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  color: var(--ink);
+}
+
+.brand:hover {
+  color: var(--green-deep);
+}
+
+.brand-logo {
+  width: 1.9rem;
+  height: 1.9rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--seal);
+  color: #fdf6ec;
+  font-family: var(--kai);
+  font-size: 1.12rem;
+  line-height: 1;
+  border-radius: 6px;
+  box-shadow: inset 0 0 0 2px rgba(253, 246, 236, 0.28);
+  flex: none;
+}
+
+.site-nav {
+  display: flex;
+  gap: 1.5rem;
+  align-items: center;
+}
+
+.site-nav a {
+  font-size: 0.95rem;
+  letter-spacing: 0.12em;
+  color: var(--ink-soft);
+  position: relative;
+  padding: 0.2rem 0;
+  transition: color 0.2s ease;
+}
+
+.site-nav a::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -2px;
+  width: 0;
+  height: 1.5px;
+  background: var(--seal);
+  transform: translateX(-50%);
+  transition: width 0.25s ease;
+}
+
+.site-nav a:hover,
+.site-nav a.active {
+  color: var(--ink);
+}
+
+.site-nav a:hover::after,
+.site-nav a.active::after {
+  width: 100%;
+}
+
+/* --------------------------------------------------------------------------
+   标题装饰（兰花）
+   -------------------------------------------------------------------------- */
+
+.title-ornament {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(0.8rem, 3vw, 2.2rem);
+}
+
+.orchid {
+  height: clamp(4rem, 11vw, 7.5rem);
+  width: auto;
+  flex: none;
+  opacity: 1;
+}
+
+.orchid--right {
+  transform: scaleX(-1);
+}
+
+.title-ornament--sm .orchid {
+  height: clamp(2.8rem, 7vw, 4.5rem);
+  opacity: 0.92;
+}
+
+/* --------------------------------------------------------------------------
+   首屏 Hero
+   -------------------------------------------------------------------------- */
+
+.hero {
+  position: relative;
+  padding: clamp(4.5rem, 10vw, 7.5rem) 0 clamp(3.5rem, 8vw, 5.5rem);
+  text-align: center;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url("leaves.svg") center / 360px auto no-repeat;
+  opacity: 0.07;
+  pointer-events: none;
+}
+
+.hero-eyebrow {
+  font-family: var(--kai);
+  font-size: 1.05rem;
+  letter-spacing: 0.45em;
+  color: var(--green);
+  margin-bottom: 1.6rem;
+  transform: translateX(0.225em);
+}
+
+.hero-title {
+  font-family: var(--kai);
+  font-size: clamp(3rem, 9vw, 4.6rem);
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  transform: translateX(0.11em);
+  line-height: 1.2;
+  color: var(--ink);
+}
+
+.hero-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.8rem;
+  margin: 2rem auto 0;
+  color: var(--gold);
+}
+
+.hero-divider::before,
+.hero-divider::after {
+  content: "";
+  width: 3rem;
+  height: 1px;
+  background: var(--line-strong);
+}
+
+.hero-divider .diamond {
+  font-size: 0.8rem;
+}
+
+.hero-sub {
+  margin-top: 2rem;
+  font-family: var(--kai);
+  font-size: 1.12rem;
+  letter-spacing: 0.14em;
+  color: var(--ink-soft);
+}
+
+.hero-intro {
+  margin: 1.6rem auto 0;
+  max-width: 34em;
+  font-size: 0.98rem;
+  color: var(--muted);
+  text-align: justify;
+  text-align-last: center;
+}
+
+/* --------------------------------------------------------------------------
+   内页首屏（文章 / 关于）
+   -------------------------------------------------------------------------- */
+
+.page-hero {
+  position: relative;
+  padding: clamp(3.5rem, 8vw, 5.5rem) 0 clamp(2.5rem, 5vw, 3.5rem);
+  text-align: center;
+}
+
+.page-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url("leaves.svg") center / 320px auto no-repeat;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.page-title {
+  font-family: var(--kai);
+  font-size: clamp(2.2rem, 6vw, 3.2rem);
+  font-weight: 600;
+  letter-spacing: 0.28em;
+  transform: translateX(0.14em);
+  line-height: 1.3;
+  color: var(--ink);
+}
+
+.page-sub {
+  margin-top: 1.1rem;
+  font-family: var(--kai);
+  letter-spacing: 0.22em;
+  color: var(--muted);
+}
+
+/* --------------------------------------------------------------------------
+   板块标题（通用）
+   -------------------------------------------------------------------------- */
+
+.section-heading {
+  text-align: center;
+  font-family: var(--kai);
+  font-size: 1.7rem;
+  font-weight: 600;
+  letter-spacing: 0.3em;
+  color: var(--ink);
+  margin-bottom: 0.6rem;
+}
+
+.section-heading .en {
+  display: block;
+  margin-top: 0.4rem;
+  font-family: var(--serif);
+  font-size: 0.72rem;
+  font-weight: 400;
+  letter-spacing: 0.34em;
+  color: var(--muted);
+  text-transform: uppercase;
+}
+
+.section-lead {
+  text-align: center;
+  max-width: 36em;
+  margin: 1.1rem auto 0;
+  font-size: 0.95rem;
+  color: var(--muted);
+}
+
+/* --------------------------------------------------------------------------
+   四栏 · 岸 / 芷 / 汀 / 兰
+   -------------------------------------------------------------------------- */
+
+.sections {
+  padding: clamp(2.5rem, 6vw, 4.5rem) 0;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.4rem;
+  margin-top: 2.6rem;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 1.9rem 1.7rem 1.6rem;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  border-color: var(--line-strong);
+  box-shadow: var(--shadow-md);
+}
+
+.seal {
+  width: 2.9rem;
+  height: 2.9rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--seal);
+  color: #fdf6ec;
+  font-family: var(--kai);
+  font-size: 1.55rem;
+  line-height: 1;
+  border-radius: 7px;
+  box-shadow: inset 0 0 0 2px rgba(253, 246, 236, 0.28);
+  transform: rotate(-2deg);
+  transition: transform 0.28s ease;
+}
+
+.card:hover .seal {
+  transform: rotate(2deg) scale(1.05);
+}
+
+.card h3 {
+  font-family: var(--kai);
+  font-size: 1.28rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--ink);
+}
+
+.card h3 .count {
+  font-family: var(--serif);
+  font-size: 0.78rem;
+  font-weight: 400;
+  color: var(--muted);
+  margin-left: 0.4rem;
+  letter-spacing: 0.04em;
+}
+
+.card p {
+  font-size: 0.92rem;
+  color: var(--muted);
+  line-height: 1.8;
+  flex: 1;
+}
+
+.card .more {
+  font-size: 0.88rem;
+  letter-spacing: 0.1em;
+  color: var(--green-deep);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  transition: gap 0.22s ease;
+}
+
+.card:hover .more {
+  gap: 0.6rem;
+  color: var(--seal);
+}
+
+/* --------------------------------------------------------------------------
+   文章列表
+   -------------------------------------------------------------------------- */
+
+.posts {
+  padding: clamp(2.5rem, 6vw, 4.5rem) 0;
+  background: linear-gradient(180deg, transparent, rgba(239, 233, 220, 0.55) 15%, rgba(239, 233, 220, 0.55) 85%, transparent);
+}
+
+.post-list {
+  list-style: none;
+  margin-top: 2.6rem;
+  border-top: 1px solid var(--line);
+}
+
+.post {
+  padding: 1.9rem 0.3rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.post time {
+  display: block;
+  font-size: 0.82rem;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  margin-bottom: 0.45rem;
+}
+
+.post h3 {
+  font-family: var(--kai);
+  font-size: 1.24rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  margin-bottom: 0.4rem;
+}
+
+.post h3 a {
+  background-image: linear-gradient(var(--seal), var(--seal));
+  background-repeat: no-repeat;
+  background-size: 0% 1px;
+  background-position: 0 100%;
+  transition: background-size 0.3s ease, color 0.2s ease;
+}
+
+.post h3 a:hover {
+  color: var(--seal);
+  background-size: 100% 1px;
+}
+
+.post .excerpt {
+  font-size: 0.94rem;
+  color: var(--muted);
+  margin-bottom: 0.75rem;
+  max-width: 56em;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.tag {
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
+  color: var(--green-deep);
+  background: rgba(77, 107, 83, 0.09);
+  border: 1px solid rgba(77, 107, 83, 0.18);
+  padding: 0.14rem 0.7rem;
+  border-radius: 999px;
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.tag:hover {
+  background: var(--green);
+  border-color: var(--green);
+  color: #fdf6ec;
+}
+
+.posts-more {
+  text-align: center;
+  margin-top: 2.4rem;
+}
+
+.btn-outline {
+  display: inline-block;
+  font-family: var(--kai);
+  letter-spacing: 0.18em;
+  color: var(--ink);
+  border: 1px solid var(--line-strong);
+  padding: 0.62rem 2.1rem;
+  border-radius: 999px;
+  background: transparent;
+  transition: all 0.25s ease;
+}
+
+.btn-outline:hover {
+  color: #fdf6ec;
+  background: var(--green);
+  border-color: var(--green);
+}
+
+/* --------------------------------------------------------------------------
+   关于
+   -------------------------------------------------------------------------- */
+
+.about {
+  padding: clamp(2.5rem, 6vw, 4.5rem) 0 clamp(4rem, 8vw, 6rem);
+}
+
+.about-body {
+  margin-top: 2.2rem;
+  text-align: center;
+}
+
+.about-body .seal-big {
+  width: 3.6rem;
+  height: 3.6rem;
+  margin: 0 auto 1.6rem;
+  font-size: 1.9rem;
+  border-radius: 8px;
+}
+
+.about-body p {
+  max-width: 40em;
+  margin: 0 auto 1.1rem;
+  font-size: 0.98rem;
+  color: var(--ink-soft);
+  text-align: justify;
+  text-align-last: center;
+}
+
+.about-body .quote {
+  margin-top: 1.9rem;
+  font-family: var(--kai);
+  font-size: 1.06rem;
+  letter-spacing: 0.08em;
+  color: var(--green-deep);
+}
+
+/* 联系方式卡片 */
+.contact {
+  margin-top: 2.4rem;
+}
+
+.contact-list {
+  list-style: none;
+  max-width: 30em;
+  margin: 0 auto;
+  text-align: left;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+}
+
+.contact-item {
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
+  padding: 0.95rem 1.5rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.contact-item:last-child {
+  border-bottom: none;
+}
+
+.contact-item .k {
+  flex: none;
+  width: 4.5em;
+  font-family: var(--kai);
+  letter-spacing: 0.1em;
+  color: var(--green-deep);
+}
+
+.contact-item .v {
+  color: var(--ink-soft);
+  word-break: break-all;
+}
+
+.contact-item .v a:hover {
+  color: var(--seal);
+}
+
+.about-cta {
+  text-align: center;
+  margin-top: 2rem;
+}
+
+/* --------------------------------------------------------------------------
+   文章正文
+   -------------------------------------------------------------------------- */
+
+.post-content {
+  padding: clamp(1.5rem, 4vw, 3rem) 0 clamp(4rem, 8vw, 6rem);
+}
+
+.post-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-top: 1.3rem;
+}
+
+.post-meta time {
+  font-size: 0.86rem;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  margin-right: 0.3rem;
+}
+
+.post-body {
+  max-width: 40em;
+  margin: 0 auto;
+}
+
+.post-body p {
+  margin-bottom: 1.5rem;
+  font-size: 1.02rem;
+  line-height: 2.1;
+  color: var(--ink-soft);
+  text-align: justify;
+}
+
+.post-body h2 {
+  font-family: var(--kai);
+  font-size: 1.35rem;
+  letter-spacing: 0.06em;
+  margin: 2.2rem 0 0.9rem;
+  color: var(--ink);
+}
+
+.post-nav {
+  text-align: center;
+  margin-top: 3rem;
+}
+
+/* --------------------------------------------------------------------------
+   页脚
+   -------------------------------------------------------------------------- */
+
+.site-footer {
+  border-top: 1px solid var(--line);
+  padding: 2.6rem 0 3.2rem;
+  text-align: center;
+}
+
+.footer-brand {
+  font-family: var(--kai);
+  font-size: 1.15rem;
+  letter-spacing: 0.28em;
+  color: var(--ink);
+  margin-bottom: 0.7rem;
+}
+
+.footer-copy {
+  font-size: 0.82rem;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+}
+
+/* --------------------------------------------------------------------------
+   回到顶部
+   -------------------------------------------------------------------------- */
+
+.back-top {
+  position: fixed;
+  right: clamp(1.1rem, 3vw, 2.2rem);
+  bottom: clamp(1.4rem, 4vw, 2.4rem);
+  width: 2.9rem;
+  height: 2.9rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 50%;
+  background: var(--card);
+  color: var(--ink-soft);
+  font-size: 1.1rem;
+  cursor: pointer;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(10px);
+  transition: opacity 0.3s ease, transform 0.3s ease, background 0.2s ease, color 0.2s ease;
+  box-shadow: var(--shadow-sm);
+}
+
+.back-top.show {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+.back-top:hover {
+  background: var(--seal);
+  border-color: var(--seal);
+  color: #fdf6ec;
+}
+
+/* --------------------------------------------------------------------------
+   入场动画
+   -------------------------------------------------------------------------- */
+
+.reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.7s cubic-bezier(0.22, 0.61, 0.36, 1),
+              transform 0.7s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .reveal { opacity: 1; transform: none; transition: none; }
+  .card, .seal, .card .more, .post h3 a, .back-top { transition: none; }
+}
+
+/* --------------------------------------------------------------------------
+   响应式
+   -------------------------------------------------------------------------- */
+
+@media (max-width: 620px) {
+  .site-nav { gap: 1rem; }
+  .cards { grid-template-columns: 1fr; }
+  .card { padding: 1.6rem 1.4rem 1.4rem; }
+  .hero-intro { text-align: left; text-align-last: left; }
+  .about-body p { text-align: left; text-align-last: left; }
+  .contact-item { flex-direction: column; gap: 0.2rem; }
+}
